@@ -1,0 +1,10 @@
+#python
+__pycache__
+myenv/
+*.pyc
+new.db
+tempCodeRunnerFile.py
+
+
+#node
+node_modules/

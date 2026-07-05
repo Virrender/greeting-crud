@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}
+Whole Table 
+{% endblock %}
+
+{% block content %}
+
+
+<div class="max-w-6xl mx-auto px-4 md:px-6 space-y-8 md:space-y-10 ">
+  <div  class="bg-white/10 backdrop-blur-sm
+            rounded-2xl
+            border border-gray-400
+            shadow-md
+            p-4 
+            md:p-6">
+{% with 
+    heading="Manage Greetings ⚙️",
+    action=url_for('deletetable'),
+    button_text="Delete Table ⚠️"
+  %}
+  {% include "components/page_header.html" %}
+
+{% endwith %}
+
+
+
+ {% if results %}
+
+ <div class="mt-6 overflow-x-auto rounded-2xl">
+
+      <table class=" w-full text-center border-collapse">
+        <tr class="bg-gradient from-purple-200 via-pink-200 to-purple-100 text-purple-900">
+          {% for col in columns %}
+          <th class="px-4 py-3 border-t border-purple-100/20 align-middle whitespace-nowrap">
+            {{col}}
+          </th>
+          {% endfor %}
+          <th class="px-4 py-3 border-t border-purple-100/20 align-middle whitespace-nowrap">
+            Action
+          </th>
+        </tr >
+        {% for row in results %}
+        <tr class="transition-all duration-300 hover:bg-purple-400/40">
+          <td class="px-4 py-4 border-t border-purple-100/20 align-middle whitespace-nowrap">{{row.id}}</td>
+          <td class="px-4 py-4 border-t border-purple-100/20 align-middle whitespace-nowrap">{{row.name}}</td>
+          <td class="px-4 py-4 border-t border-purple-100/20 align-middle whitespace-nowrap">{{row.welcome}}</td>
+          <td class="px-4 py-4 border-t border-purple-100/20 align-middle whitespace-nowrap">{{row.compliment}}</td>
+
+          <td class=" px-4 py-4 border-t border-purple-100/20 whitespace-nowrap">
+
+            <div class="flex justify-center  gap-2">
+
+            <form action="{{url_for('update',id= row.id)}}"
+            class=" w-full md:w-auto flex-1">
+              <button
+              class=" w-full md:w-auto
+                       px-4 py-2 rounded-lg
+                       bg-yellow-100 text-violet-500
+                       hover:bg-violet-200 hover:text-violet-900
+                       transition-all duration-300
+                       shadow-sm hover:shadow-md">
+              ✏️
+            </button>
+            </form>
+
+            <form 
+            action="{{url_for('delete',id= row.id)}}"
+            method="post"
+            class="delete-form w-full md:w-auto flex-1">
+              <button 
+              type="button"
+              onclick="openDeleteModal(this)"
+              class="  w-full md:w-auto
+                       px-4 py-2 rounded-lg
+                       bg-red-400 text-white
+                       hover:bg-red-600
+                       transition-all duration-300
+                       shadow-sm hover:shadow-md
+                       hover:-translate-y-0.5">
+              🗑️
+            </button>
+            </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+
+      </div>
+     
+      </div>
+      {% endif %}
+
+      
+
+<!-- pagination -->
+<div class="overflow-x-auto ">
+    <div class="rounded-xl
+                bg-white/5 backdrop-blur-sm
+                border border-purple-100/20
+                p-4">
+
+        {% include "components/pagination.html" %}
+
+    </div>
+</div>
+ {% include "components/deleteModal.html" %}
+</div>
+{% endblock %}

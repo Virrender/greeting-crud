@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width, initial-scale=1.0">
+    <title>
+        {% block title %} Flask App {% endblock %}
+    </title>
+
+    <link 
+    rel="stylesheet" 
+    href="{{ url_for('static', filename='css/output.css')}}">
+
+</head>
+<body  class="relative min-h-screen bg-gradient-to-br from-sky-100 via-blue-100 to-indigo-100">
+  
+{% include "components/background.html" %}
+{% include "components/hotairballon.html" %}
+{% include "components/tree.html" %}
+
+</div>
+
+{% include "components/navbar.html" %}
+
+
+<main class="max-w-7xl mx-auto px-6 py-8">
+    {% block content %}
+
+    {% endblock %}
+
+</main>
+
+<script src="{{ url_for('static', filename='js/deleteModal.js') }}"></script>
+</body>
+</html>

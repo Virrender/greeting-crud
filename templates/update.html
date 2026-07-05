@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}
+Update Record
+{% endblock %}
+
+{% block content %}
+    {% with 
+      action=url_for('update', id=id),
+      button_text="Update",
+      heading="Update Record",
+      subtitle="Modify the details below",
+      row=row
+    %}
+
+      {% include "components/form.html"%}
+
+    {%endwith%}
+
+{% endblock %}

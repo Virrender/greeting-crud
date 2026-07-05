@@ -1,0 +1,94 @@
+@keyframes cloudFloat {
+
+    0% {
+        transform: translateX(0px);
+    }
+
+    50% {
+        transform: translateX(20px);
+    }
+
+    100% {
+        transform: translateX(0px);
+    }
+
+}
+
+.animate-cloud-fast {
+    animation: cloudFloat 5s ease-in-out infinite;
+}
+
+.animate-cloud-medium {
+    animation: cloudFloat 7s ease-in-out infinite;
+}
+
+.animate-cloud-slow {
+    animation: cloudFloat 9s ease-in-out infinite;
+}
+
+@keyframes balloonFloat {
+
+    0% {
+        transform: translateY(0px);
+    }
+
+    25% {
+        transform: translateY(-8px);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    75% {
+        transform: translateY(-8px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+
+}
+
+.animate-balloon {
+
+    animation: balloonFloat 4s ease-in-out infinite;
+
+}
+
+
+@keyframes deleteModal {
+  from {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-deleteModal {
+  animation: deleteModal 2s ease-out;
+}
+
+.modal-pop{
+    animation: modalPop 0.3s cubic-bezier(.22,1,.36,1);
+}
+
+@keyframes modalPop{
+    0%{
+        opacity:0;
+        transform: translateY(-120px) scale(.9);
+    }
+
+    70%{
+        opacity:1;
+        transform: translateY(8px) scale(1.02);
+    }
+
+    100%{
+        opacity:1;
+        transform: translateY(0) scale(1);
+    }
+}
